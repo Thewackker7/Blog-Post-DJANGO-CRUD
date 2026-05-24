@@ -1,0 +1,19 @@
+{% extends 'base.html'%}
+
+{% block content %}
+
+
+<article class="article-detail">
+    <a class="back-link" href="{% url 'home' %}">Back to all posts</a>
+    <p class="eyebrow">Article</p>
+    <h1>{{ Post_object.title }}</h1>
+    <p>{{ Post_object.body }}</p>
+    <div class="detail-actions">
+        <a class="button button-primary" href="{% url 'post_edit' Post_object.pk %}">Edit Post</a>
+        <a class="button button-danger" href="{% url 'post_delete' Post_object.pk %}">Delete Post</a>
+    </div>
+</article>
+
+
+
+{% endblock content%}

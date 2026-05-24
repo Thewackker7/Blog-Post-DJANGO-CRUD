@@ -1,0 +1,38 @@
+{% extends 'base.html'%}
+
+{% block content %}
+
+<section class="hero">
+    <div>
+        <p class="eyebrow">Community newsroom</p>
+        <h1>Read, write, and polish your latest posts.</h1>
+        <p class="hero-copy">A cleaner home for your Django blog, with every story easy to scan and manage.</p>
+    </div>
+    <a class="button button-primary" href="{% url 'post_new' %}">Create Post</a>
+</section>
+
+<section class="post-list">
+    {% for post in Post_object %}
+        <article class="post-card">
+            <div class="post-meta">Article</div>
+            <h2><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h2>
+            <p>{{ post.body|truncatewords:36 }}</p>
+            <div class="post-footer">
+                <a class="read-link" href="{% url 'post_detail' post.pk %}">Read story</a>
+                <div class="post-actions">
+                    <a href="{% url 'post_edit' post.pk %}">Edit</a>
+                    <a class="danger-link" href="{% url 'post_delete' post.pk %}">Delete</a>
+                </div>
+            </div>
+        </article>
+    {% empty %}
+        <div class="empty-state">
+            <p class="eyebrow">No posts yet</p>
+            <h2>Start your first story.</h2>
+            <p>Create a post and it will appear here in the feed.</p>
+            <a class="button button-primary" href="{% url 'post_new' %}">Create Post</a>
+        </div>
+    {% endfor %}
+</section>
+
+{% endblock content%}

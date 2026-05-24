@@ -1,0 +1,60 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Pages</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link href="{% static 'css/base.css' %}?v=5" rel="stylesheet">
+</head>
+<body>
+    <div class="site-shell">
+        <header class="site-header">
+            <a class="brand" href="{% url 'home' %}">
+                <span class="brand-mark">DP</span>
+                <span>
+                    <strong>Daily Pages</strong>
+                    <small>Stories worth keeping</small>
+                </span>
+            </a>
+
+            <nav class="site-nav">
+                <a href="{% url 'home' %}">Home</a>
+                <a class="button button-primary" href="{% url 'post_new' %}">New Post</a>
+                {% if user.is_authenticated %}
+                    <form action="{% url 'logout' %}" method="post">
+                        {% csrf_token %}
+                        <button class="button button-ghost" type="submit">Log Out</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Log In</a>
+                    <a class="button button-ghost" href="{% url 'signup' %}">Sign Up</a>
+                {% endif %}
+            </nav>
+        </header>
+
+        <main class="page">
+            {% if user.is_authenticated %}
+                <div class="status-banner">
+                    <span>Welcome back, {{ user.username }}</span>
+                    <span class="status-dot"></span>
+                </div>
+            {% else %}
+                <div class="status-banner">
+                    <span>You are browsing as a guest.</span>
+                    <a href="{% url 'login' %}">Log in to write</a>
+                </div>
+            {% endif %} 
+
+            {% block content %}
+            {% endblock content %}
+        </main>
+    </div>
+</body>
+</html>

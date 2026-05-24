@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<section class="form-container auth-card">
+    <p class="eyebrow">Join</p>
+    <h1>Create Account</h1>
+    <form method="post">
+        {% csrf_token %}
+        <div class="align">
+            {{ form.as_p }}
+        </div>
+        <button type="submit">Sign Up</button>
+    </form>
+</section>
+    
+    
+{% endblock content %}
